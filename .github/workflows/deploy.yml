@@ -34,6 +34,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_BASE_PATH: /MedMentor/
 
       # The SPA is hash-routed, so index.html serves every route. 404.html
       # is still copied so a deep link lands on the app rather than GitHub's
