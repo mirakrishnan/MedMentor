@@ -1,7 +1,7 @@
 # Firebase setup — MedMentor AI
 
 The app code is wired and building. Three things still need doing in the
-[Firebase console](https://console.firebase.google.com/project/medmentor-c9db1),
+[Firebase console](https://console.firebase.google.com/project/medmentor-a4de2),
 because they cannot be changed from client code.
 
 Until step 1 is done, signing up returns

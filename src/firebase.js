@@ -27,13 +27,13 @@ import { getFirestore } from 'firebase/firestore/lite';
 const env = import.meta.env || {};
 
 export const firebaseConfig = {
-  apiKey: env.VITE_FIREBASE_API_KEY || 'AIzaSyAhzm1qOI7I8AuUU3Z9mskpI7wphBhGV7Q',
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || 'medmentor-c9db1.firebaseapp.com',
-  projectId: env.VITE_FIREBASE_PROJECT_ID || 'medmentor-c9db1',
-  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET || 'medmentor-c9db1.firebasestorage.app',
-  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID || '230266337950',
-  appId: env.VITE_FIREBASE_APP_ID || '1:230266337950:web:ec2c52312f9ea9db60598f',
-  measurementId: env.VITE_FIREBASE_MEASUREMENT_ID || 'G-1VHT7EG9VT',
+  apiKey: env.VITE_FIREBASE_API_KEY || 'AIzaSyArmeUi0tv-hTTE45_0iC_GRdSpeXDM3AI',
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || 'medmentor-a4de2.firebaseapp.com',
+  projectId: env.VITE_FIREBASE_PROJECT_ID || 'medmentor-a4de2',
+  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET || 'medmentor-a4de2.firebasestorage.app',
+  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID || '792168079326',
+  appId: env.VITE_FIREBASE_APP_ID || '1:792168079326:web:3e0c4320687074416d074f',
+  measurementId: env.VITE_FIREBASE_MEASUREMENT_ID || 'G-9JEMJWK3VC',
 };
 
 export const app = initializeApp(firebaseConfig);
