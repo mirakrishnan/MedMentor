@@ -1,0 +1,65 @@
+{
+  "name": "MedMentor AI \u2014 Master Medicine. One Concept at a Time.",
+  "short_name": "MedMentor",
+  "description": "AI-powered medical education: adaptive flashcards, interactive anatomy, and gamified study plans for healthcare students.",
+  "id": "./",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A1628",
+  "theme_color": "#0891B2",
+  "categories": [
+    "education",
+    "medical",
+    "productivity"
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Flashcards due",
+      "short_name": "Flashcards",
+      "url": "./#/flashcards",
+      "description": "Review the cards scheduled for today"
+    },
+    {
+      "name": "AI Tutor",
+      "short_name": "Tutor",
+      "url": "./#/ai-tutor",
+      "description": "Ask a question about any medical concept"
+    },
+    {
+      "name": "Anatomy Explorer",
+      "short_name": "Anatomy",
+      "url": "./#/anatomy",
+      "description": "Explore the layered human body"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n '\\\\\\\\`\\\\|\\\\\\\\\\\\${' src/pages/Achievements.js src/pages/Leaderboard.js src/pages/Dashboard.js src/pages/Progress.js src/components/layout/AppShell.js)"
+    ]
+  }
+}

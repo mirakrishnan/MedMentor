@@ -1,0 +1,358 @@
+/* ============================================
+   MedMentor AI — Design Tokens
+   Complete token system for colors, typography,
+   spacing, shadows, radii, transitions, z-index
+   ============================================ */
+
+:root {
+  /* ---- PRIMARY COLORS ---- */
+  --color-navy-950: #050D1A;
+  --color-navy-900: #0A1628;
+  --color-navy-800: #0F2035;
+  --color-navy-700: #162A45;
+  --color-navy-600: #1E3A5F;
+  --color-navy-500: #2A4A6B;
+  --color-navy-400: #3D6080;
+  --color-navy-300: #5A7FA0;
+  --color-navy-200: #8AABC5;
+  --color-navy-100: #B8D0E4;
+  --color-navy-50: #E3EDF5;
+
+  /* ---- TEAL (Brand) ---- */
+  --color-teal-900: #044E54;
+  --color-teal-800: #066A73;
+  --color-teal-700: #077D87;
+  --color-teal-600: #0891B2;
+  --color-teal-500: #06B6D4;
+  --color-teal-400: #22D3EE;
+  --color-teal-300: #67E8F9;
+  --color-teal-200: #A5F3FC;
+  --color-teal-100: #CFFAFE;
+  --color-teal-50: #ECFEFF;
+
+  /* ---- SKY (Accent) ---- */
+  --color-sky-700: #0369A1;
+  --color-sky-600: #0284C7;
+  --color-sky-500: #0EA5E9;
+  --color-sky-400: #38BDF8;
+  --color-sky-300: #7DD3FC;
+  --color-sky-200: #BAE6FD;
+  --color-sky-100: #E0F2FE;
+  --color-sky-50: #F0F9FF;
+
+  /* ---- SEMANTIC ---- */
+  --color-success-700: #047857;
+  --color-success-600: #059669;
+  --color-success-500: #10B981;
+  --color-success-400: #34D399;
+  --color-success-100: #D1FAE5;
+  --color-success-50: #ECFDF5;
+
+  --color-warning-700: #B45309;
+  --color-warning-600: #D97706;
+  --color-warning-500: #F59E0B;
+  --color-warning-400: #FBBF24;
+  --color-warning-100: #FEF3C7;
+  --color-warning-50: #FFFBEB;
+
+  --color-error-700: #B91C1C;
+  --color-error-600: #DC2626;
+  --color-error-500: #EF4444;
+  --color-error-400: #F87171;
+  --color-error-100: #FEE2E2;
+  --color-error-50: #FEF2F2;
+
+  --color-info-600: #2563EB;
+  --color-info-500: #3B82F6;
+  --color-info-400: #60A5FA;
+  --color-info-100: #DBEAFE;
+
+  /* ---- PURPLE (Memory/Mnemonic) ---- */
+  --color-purple-700: #6D28D9;
+  --color-purple-600: #7C3AED;
+  --color-purple-500: #8B5CF6;
+  --color-purple-400: #A78BFA;
+  --color-purple-100: #EDE9FE;
+  --color-purple-50: #F5F3FF;
+
+  /* ---- NEUTRALS ---- */
+  --color-slate-950: #020617;
+  --color-slate-900: #0F172A;
+  --color-slate-800: #1E293B;
+  --color-slate-700: #334155;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748B;
+  --color-slate-400: #94A3B8;
+  --color-slate-300: #CBD5E1;
+  --color-slate-200: #E2E8F0;
+  --color-slate-100: #F1F5F9;
+  --color-slate-50: #F8FAFC;
+
+  /* ---- SURFACE COLORS (Light Mode) ---- */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F8FAFC;
+  --surface-tertiary: #F1F5F9;
+  --surface-card: #FFFFFF;
+  --surface-card-hover: #F8FAFC;
+  --surface-overlay: rgba(15, 23, 42, 0.6);
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --surface-glass-border: rgba(255, 255, 255, 0.2);
+
+  /* ---- TEXT COLORS (Light Mode) ---- */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  /* slate-500, not slate-400: #94A3B8 only reaches 2.56:1 on white and
+     fails WCAG AA for body text. #64748B gives 4.76:1. */
+  --text-tertiary: #64748B;
+  --text-inverse: #F8FAFC;
+  /* teal-700, not the teal-600 brand tone: #0891B2 reaches only 3.68:1 on
+     white. #077D87 gives 4.89:1 for link and label text. */
+  --text-brand: #077D87;
+  --text-link: #077D87;
+  --text-link-hover: #066A73;
+
+  /* ---- BORDER COLORS ---- */
+  --border-primary: #E2E8F0;
+  --border-secondary: #F1F5F9;
+  --border-focus: #0891B2;
+  --border-error: #EF4444;
+
+  /* ---- TYPOGRAPHY ---- */
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-medical: 'IBM Plex Sans', system-ui, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-hero: 4.5rem;
+
+  --leading-none: 1;
+  --leading-tight: 1.2;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* ---- SPACING (8px base) ---- */
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+  --space-48: 12rem;
+  --space-56: 14rem;
+  --space-64: 16rem;
+
+  /* ---- RADIUS ---- */
+  --radius-none: 0;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* ---- SHADOWS ---- */
+  --shadow-xs: 0 1px 2px rgba(10, 22, 40, 0.04);
+  --shadow-sm: 0 1px 3px rgba(10, 22, 40, 0.06), 0 1px 2px rgba(10, 22, 40, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(10, 22, 40, 0.07), 0 2px 4px -2px rgba(10, 22, 40, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(10, 22, 40, 0.08), 0 4px 6px -4px rgba(10, 22, 40, 0.03);
+  --shadow-xl: 0 20px 25px -5px rgba(10, 22, 40, 0.08), 0 8px 10px -6px rgba(10, 22, 40, 0.03);
+  --shadow-2xl: 0 25px 50px -12px rgba(10, 22, 40, 0.15);
+  --shadow-inner: inset 0 2px 4px rgba(10, 22, 40, 0.04);
+  --shadow-glow-sm: 0 0 12px rgba(8, 145, 178, 0.12);
+  --shadow-glow: 0 0 20px rgba(8, 145, 178, 0.15);
+  --shadow-glow-lg: 0 0 40px rgba(8, 145, 178, 0.2);
+  --shadow-glow-xl: 0 0 60px rgba(8, 145, 178, 0.25);
+  --shadow-card: 0 1px 3px rgba(10, 22, 40, 0.04), 0 1px 2px rgba(10, 22, 40, 0.02);
+  --shadow-card-hover: 0 8px 24px rgba(10, 22, 40, 0.08), 0 2px 8px rgba(10, 22, 40, 0.04);
+
+  /* ---- Z-INDEX ---- */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+  --z-command: 1090;
+
+  /* ---- TRANSITIONS ---- */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-75: 75ms;
+  --duration-100: 100ms;
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-300: 300ms;
+  --duration-500: 500ms;
+  --duration-700: 700ms;
+  --duration-1000: 1000ms;
+
+  /* ---- BREAKPOINTS (for reference — use in media queries) ---- */
+  /* --bp-sm: 640px;   */
+  /* --bp-md: 768px;   */
+  /* --bp-lg: 1024px;  */
+  /* --bp-xl: 1280px;  */
+  /* --bp-2xl: 1440px; */
+
+  /* ---- LAYOUT ---- */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height: 64px;
+  --content-max-width: 1200px;
+  --content-max-width-narrow: 720px;
+  --content-max-width-wide: 1440px;
+
+  /* ============================================
+     COMPATIBILITY ALIASES
+     Pages authored against a shorter token vocabulary
+     (--color-text, --spacing-4, --surface, …) map onto
+     the canonical tokens above. Because custom-property
+     substitution is lazy, aliases pointing at themeable
+     tokens pick up the dark-mode overrides for free.
+     Prefer the canonical names in new code.
+     ============================================ */
+
+  /* Brand + semantic single-value aliases.
+     These resolve to teal-700, not the teal-600 brand tone: pages use
+     --color-primary both as text on a light surface and as a fill behind
+     white text, and #077D87 clears 4.5:1 in both directions where #0891B2
+     manages only 3.68:1. */
+  --primary: var(--color-teal-700);
+  --color-primary: var(--color-teal-700);
+  --color-primary-dark: var(--color-teal-800);
+  --color-accent: var(--color-sky-400);
+  --color-success: var(--color-success-500);
+  --color-warning: var(--color-warning-500);
+  --color-error: var(--color-error-500);
+  --gradient-primary: linear-gradient(135deg, var(--color-teal-600) 0%, var(--color-sky-400) 100%);
+
+  /* Text */
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --text-muted: var(--text-tertiary);
+
+  /* Surfaces */
+  --surface: var(--surface-card);
+  --surface-hover: var(--surface-card-hover);
+  --color-surface: var(--surface-card);
+  --color-surface-hover: var(--surface-card-hover);
+  --background: var(--surface-secondary);
+  --bg-color: var(--surface-secondary);
+  --color-background: var(--surface-secondary);
+
+  /* Borders */
+  --border: var(--border-primary);
+  --border-color: var(--border-primary);
+  --color-border: var(--border-primary);
+  --border-hover: var(--color-slate-300);
+
+  /* Typography */
+  --font-family: var(--font-body);
+
+  /* Spacing (--spacing-N mirrors --space-N) */
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-10: var(--space-10);
+  --spacing-12: var(--space-12);
+
+  /* Transitions */
+  --transition-fast: var(--duration-150) var(--ease-default);
+  --transition-normal: var(--duration-300) var(--ease-default);
+
+  /* Z-index */
+  --z-drawer: 1035;
+}
+
+/* ============================================
+   DARK MODE TOKENS
+   ============================================ */
+[data-theme="dark"] {
+  --surface-primary: #0A1628;
+  --surface-secondary: #0F2035;
+  --surface-tertiary: #162A45;
+  --surface-card: #132337;
+  --surface-card-hover: #1A3048;
+  --surface-overlay: rgba(5, 13, 26, 0.8);
+  --surface-glass: rgba(15, 32, 53, 0.72);
+  --surface-glass-border: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  /* #5A7FA0 reached only 3.76:1 on the card surface; navy-200 gives 6.58:1. */
+  --text-tertiary: #8AABC5;
+  --text-inverse: #0F172A;
+  --text-brand: #22D3EE;
+  --text-link: #22D3EE;
+  --text-link-hover: #67E8F9;
+
+  --border-primary: rgba(255, 255, 255, 0.08);
+  --border-secondary: rgba(255, 255, 255, 0.04);
+  --border-focus: #22D3EE;
+  --border-hover: rgba(255, 255, 255, 0.18);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,286 @@
+.ai-tutor-container {
+  display: flex;
+  height: calc(100vh - 64px); /* assuming 64px navbar */
+  background: var(--background);
+}
+
+.chat-sidebar {
+  width: 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .chat-sidebar {
+    display: none;
+  }
+}
+
+.sidebar-header {
+  padding: var(--spacing-4);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.chat-history {
+  padding: var(--spacing-4);
+  overflow-y: auto;
+}
+
+.history-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: var(--spacing-2);
+}
+
+.history-item {
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  margin-bottom: var(--spacing-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--transition-fast);
+}
+
+.history-item:hover {
+  background: var(--surface-hover);
+}
+
+.history-item.active {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  /* Without this the flex item refuses to shrink below its content width
+     and long messages push the whole page into horizontal scroll. */
+  min-width: 0;
+}
+
+.chat-header {
+  padding: var(--spacing-4) var(--spacing-6);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface);
+}
+
+.chat-header h2 {
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.message {
+  display: flex;
+  max-width: 80%;
+}
+
+.message.user {
+  align-self: flex-end;
+}
+
+.message.ai {
+  align-self: flex-start;
+  gap: var(--spacing-3);
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.message-bubble {
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius-lg);
+  line-height: 1.5;
+  /* Long tokens (drug names, URLs) must wrap rather than widen the bubble. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.message.user .message-bubble {
+  background: var(--color-primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message.ai .message-bubble {
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-bottom-left-radius: 4px;
+}
+
+.message-bubble p {
+  margin: 0;
+}
+
+.message-bubble p + p {
+  margin-top: var(--spacing-2);
+}
+
+/* Typing Indicator */
+.typing-indicator-msg {
+  align-items: center;
+}
+
+.message-bubble.typing {
+  display: flex;
+  gap: 4px;
+  padding: var(--spacing-4) var(--spacing-5);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-muted);
+  border-radius: 50%;
+  animation: typing 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* Input Area */
+.chat-input-area {
+  padding: var(--spacing-4) var(--spacing-6);
+  background: var(--surface);
+  border-top: 1px solid var(--border-color);
+}
+
+.suggestion-chips {
+  display: flex;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+  overflow-x: auto;
+  padding-bottom: var(--spacing-2);
+}
+
+.suggestion-chips::-webkit-scrollbar {
+  height: 4px;
+}
+
+.chip {
+  background: var(--surface-hover);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.chip:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.input-form {
+  display: flex;
+  gap: var(--spacing-2);
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-1) var(--spacing-2);
+  padding-left: var(--spacing-4);
+}
+
+.input-form:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+}
+
+#chat-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: var(--text-base);
+}
+
+.btn-send {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-send:hover {
+  background: var(--color-primary-dark, #0f766e);
+}
+
+/* ---- Live tutor states ---- */
+.chat-fallback-notice {
+  margin: var(--spacing-3) auto 0;
+  max-width: 46rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-50, #FFFBEB);
+  color: var(--color-warning-700, #B45309);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+[data-theme='dark'] .chat-fallback-notice {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--color-warning-400);
+}
+
+/* The composer is disabled while a reply streams in. */
+#chat-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Caret while text is still arriving. */
+.message.ai .message-bubble:empty::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--text-tertiary);
+  animation: blinkCursor 1s step-end infinite;
+  vertical-align: text-bottom;
+}

@@ -1,0 +1,299 @@
+/* ============================================
+   Plans
+
+   Everything is scoped under .subscription-page.
+   The previous sheet defined global .faq-item,
+   .check and .text-center rules, so visiting this
+   page restyled the Help Center's accordion.
+   ============================================ */
+
+.subscription-page {
+  padding: var(--space-8) var(--space-6) var(--space-12);
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+/* ---- Header ---- */
+.subscription-page .subscription-header {
+  margin-bottom: var(--space-8);
+}
+
+.subscription-page .subscription-header h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin: 0 0 var(--space-2);
+}
+
+.subscription-page .subscription-header p {
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  margin: 0;
+}
+
+.subscription-page .subscription-header strong {
+  color: var(--text-primary);
+}
+
+/* ---- Plan columns ---- */
+.subscription-page .plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.subscription-page .plan-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  background: var(--surface-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  text-align: left;
+}
+
+.subscription-page .plan-card--pro {
+  border: 2px solid var(--color-teal-600);
+  box-shadow: 0 12px 32px rgba(13, 148, 136, 0.12);
+}
+
+[data-theme='dark'] .subscription-page .plan-card__badge {
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+}
+
+/* Head: name and badge on one line, then tagline, then price. */
+.subscription-page .plan-card__head {
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.subscription-page .plan-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.subscription-page .plan-card__name {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.subscription-page .plan-card__badge {
+  flex-shrink: 0;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  background: rgba(13, 148, 136, 0.12);
+  /* A step darker than the brand teal: at 12px the brand shade falls under
+     4.5:1 against its own tint. Lightened instead in dark mode, below. */
+  color: #0f766e;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.02em;
+}
+
+.subscription-page .plan-card__tagline {
+  margin: var(--space-2) 0 var(--space-5);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.subscription-page .plan-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.subscription-page .plan-card__amount {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: var(--font-bold);
+  line-height: 1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.subscription-page .plan-card__period {
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+}
+
+/* Body grows so the action sits at the bottom of both columns. */
+.subscription-page .plan-card__body {
+  flex: 1;
+}
+
+.subscription-page .plan-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Hanging indent: the mark sits in its own column, so wrapped lines align
+   with the text rather than running back under the icon. */
+.subscription-page .plan-card__item {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  column-gap: var(--space-3);
+  align-items: start;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.subscription-page .plan-card__mark {
+  display: flex;
+  align-items: center;
+  height: 1.5em; /* one text line, so the mark centres on the first line */
+  color: var(--color-teal-600);
+}
+
+.subscription-page .plan-card__subhead {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.subscription-page .plan-card__list--off .plan-card__item {
+  color: var(--text-secondary);
+}
+
+.subscription-page .plan-card__list--off .plan-card__mark {
+  color: var(--text-tertiary);
+}
+
+.subscription-page .plan-card__action {
+  margin-top: var(--space-8);
+}
+
+/* ---- Buttons ---- */
+.subscription-page .plan-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-150) var(--ease-default),
+              border-color var(--duration-150) var(--ease-default);
+}
+
+.subscription-page .plan-btn:focus-visible {
+  outline: 2px solid var(--color-teal-600);
+  outline-offset: 2px;
+}
+
+.subscription-page .plan-btn--primary {
+  background: var(--color-teal-600);
+  border: 1px solid var(--color-teal-600);
+  color: #fff;
+}
+
+.subscription-page .plan-btn--primary:hover {
+  background: var(--color-teal-700, #0f766e);
+  border-color: var(--color-teal-700, #0f766e);
+}
+
+.subscription-page .plan-btn--outline {
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+}
+
+.subscription-page .plan-btn--outline:hover {
+  background: var(--surface-hover);
+}
+
+/* ---- "Checkout not connected" notice ---- */
+.subscription-page .subscription-note {
+  margin: var(--space-5) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+/* ---- FAQ, three columns ---- */
+.subscription-page .plans-faq {
+  margin-top: var(--space-12);
+}
+
+.subscription-page .plans-faq h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-5);
+}
+
+.subscription-page .plans-faq__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.subscription-page .plans-faq__item {
+  padding: var(--space-5);
+  background: var(--surface-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+}
+
+.subscription-page .plans-faq__item h3 {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2);
+  line-height: 1.35;
+}
+
+.subscription-page .plans-faq__item p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* ---- Narrow screens ---- */
+@media (max-width: 860px) {
+  .subscription-page .plans-faq__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .subscription-page {
+    padding: var(--space-6) var(--space-4) var(--space-10);
+  }
+  .subscription-page .subscription-header h1 {
+    font-size: var(--text-3xl);
+  }
+  .subscription-page .plans-grid {
+    grid-template-columns: 1fr;
+  }
+  .subscription-page .plan-card {
+    padding: var(--space-6);
+  }
+}

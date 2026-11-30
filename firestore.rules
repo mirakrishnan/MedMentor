@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// MedMentor AI — Firestore security rules
+//
+// Model: one document per user at `users/{uid}`, holding their profile
+// and learning progress. A signed-in user may read and write only their
+// own document. Nothing else is reachable from the client.
+//
+// Deploy with:  firebase deploy --only firestore:rules
+// Or paste into: Firebase console → Firestore Database → Rules
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Fields the client must never set or change. `plan` is the paid
+    // entitlement: if the browser could write it, any user could grant
+    // themselves Pro from the devtools console, and the paywall would be
+    // decorative. It is written only by a trusted process holding admin
+    // credentials — the Stripe webhook — never by this app.
+    function protectedFields() {
+      return ['plan', 'planSince', 'planSource', 'stripeCustomerId', 'stripeSubscriptionId'];
+    }
+
+    // True when the incoming write leaves every protected field exactly as
+    // it was. diff().affectedKeys() covers additions, edits and removals.
+    function protectedFieldsUnchanged() {
+      return !request.resource.data.diff(resource.data)
+                .affectedKeys()
+                .hasAny(protectedFields().toSet());
+    }
+
+    // On create the client may not assert a paid plan for itself.
+    function claimsNoPlan() {
+      return !request.resource.data.keys().hasAny(protectedFields().toSet())
+             || request.resource.data.get('plan', 'free') == 'free';
+    }
+
+    match /users/{userId} {
+      // The uid in the path must match the caller's token.
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // On create, the document must claim the caller's own uid, and must
+      // not arrive already claiming Pro.
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId
+                    && claimsNoPlan();
+
+      // On update, uid is immutable and the entitlement fields are frozen.
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == resource.data.uid
+                    && protectedFieldsUnchanged();
+
+      // Accounts are deleted through the console or an admin function,
+      // never directly by the client.
+      allow delete: if false;
+    }
+
+    // Premium question content, if it is ever moved out of the bundle.
+    // Readable only by an account whose own user document says plan == 'pro',
+    // which is the check that turns the paywall from a UI convention into
+    // something enforced by the server. Never client-writable.
+    match /content/{docId} {
+      allow read: if request.auth != null
+                  && get(/databases/$(database)/documents/users/$(request.auth.uid))
+                       .data.get('plan', 'free') == 'pro';
+      allow write: if false;
+    }
+
+    // Anything not matched above is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
